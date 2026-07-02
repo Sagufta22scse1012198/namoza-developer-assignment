@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrthoNow - Book a Consultation</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f8fb;
+    color:#333;
+    line-height:1.6;
+}
+
+header{
+    background:#0056b3;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+header h1{
+    font-size:36px;
+    margin-bottom:15px;
+}
+
+header p{
+    max-width:700px;
+    margin:auto;
+}
+
+section{
+    max-width:450px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:20px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#218838;
+}
+
+@media(max-width:600px){
+
+header h1{
+font-size:28px;
+}
+
+section{
+margin:20px;
+}
+
+}
+.reviews{
+    max-width:800px;
+    margin:40px auto;
+    padding:30px;
+    background:white;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.reviews p{
+    margin-top:15px;
+}
+
+footer{
+    background:#0056b3;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+.services{
+    max-width:900px;
+    margin:40px auto;
+    text-align:center;
+}
+
+.service-box{
+    background:white;
+    padding:20px;
+    margin:15px;
+    border-radius:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+   
+
+    <header>
+        <h1>Get an Expert Orthopaedic Opinion</h1>
+        <p>
+            Book your consultation with experienced orthopaedic specialists at
+            OrthoNow. We help you find the right treatment for knee, back, and
+            joint pain.
+        </p>
+    </header>
+<section style="text-align:center;background:#eaf4ff;">
+    <h2>Why Choose OrthoNow?</h2>
+
+    <p>🏥 9 Clinics Across Bengaluru, Hyderabad & Chennai</p>
+
+    <p>👨‍⚕️ Experienced Orthopaedic Specialists</p>
+
+    <p>⭐ Trusted by Thousands of Patients</p>
+
+</section>
+
+
+<section>
+
+    <h2>Book Your Consultation</h2>
+
+    <form id="consultationForm">
+
+        <label for="name">Full Name</label><br>
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your name"
+            required
+        ><br><br>
+
+        <label for="phone">Phone Number</label><br>
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Enter your phone number"
+            required
+        ><br><br>
+
+        <label for="specialty">Select Specialty</label><br>
+        <select id="specialty" required>
+            <option value="">Choose a Specialty</option>
+            <option value="Knee Pain Treatment">Knee Pain Treatment</option>
+            <option value="Back Pain Treatment">Back Pain Treatment</option>
+            <option value="Sports Injury Care">Sports Injury Care</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Book Consultation</button>
+
+    </form>
+
+   <p id="thankYouMessage"
+   style="display:none; color:green; font-weight:bold; text-align:center; margin-top:20px;">
+    Thank you! Your consultation request has been submitted successfully.
+</p>
+
+</section>
+
+<script>
+
+window.dataLayer = window.dataLayer || [];
+
+const form = document.getElementById("consultationForm");
+
+form.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const specialty = document.getElementById("specialty").value;
+
+    window.dataLayer.push({
+    event: "consultation_form_submitted",
+    patient_name: name,
+    phone_number: phone,
+    specialty: specialty
+});
+
+    console.log(window.dataLayer);
+
+   form.style.display = "none";
+
+    document.getElementById("thankYouMessage").style.display = "block";
+
+});
+
+</script>
+
+
+<footer>
+    <p>© 2026 OrthoNow | 9 Clinics Across Bengaluru, Hyderabad & Chennai</p>
+</footer>
+
+
+</body>
+</html>
